@@ -1,34 +1,648 @@
-DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071426">
-  <title>NEXUS AI</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
+<title>NEXUS AI</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --blue: #55aaff;
+  --glass: rgba(255,255,255,0.075);
+  --border: rgba(255,255,255,0.12);
+  --muted: #999da9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, #111827 0%, transparent 55%),
+    #08090d;
+  color: white;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* MAIN APP */
+
+.app {
+  height: 100dvh;
+  max-width: 900px;
+  margin: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* GLASS EFFECT */
+
+.glass {
+  background: rgba(255,255,255,0.065);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid var(--border);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.09),
+    0 8px 35px rgba(0,0,0,0.22);
+}
+
+/* HEADER */
+
+.header {
+  height: 90px;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 5;
+}
+
+.icon-btn {
+  width: 45px;
+  height: 45px;
+  border: none;
+  background: transparent;
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: .25s;
+}
+
+.icon-btn:hover {
+  background: rgba(255,255,255,.1);
+}
+
+.icon-btn svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.6px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(145deg,#63b8ff,#316bff);
+  box-shadow: 0 0 20px rgba(60,140,255,.35);
+}
+
+.brand-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.upgrade {
+  padding: 13px 19px;
+  border-radius: 30px;
+  border: 1px solid rgba(110,175,255,.2);
+  background: rgba(75,145,230,.17);
+  color: #70b8ff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(20px);
+}
+
+.upgrade:hover {
+  background: rgba(75,145,230,.3);
+}
+
+/* WELCOME */
+
+.welcome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  padding-bottom: 130px;
+  text-align: center;
+  transition: .3s;
+}
+
+.welcome h1 {
+  font-size: clamp(32px,7vw,48px);
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin-bottom: 13px;
+}
+
+.welcome h1 span {
+  background: linear-gradient(100deg,#fff,#7fbaff,#a5a8ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.welcome p {
+  color: #9298a6;
+  font-size: 15px;
+}
+
+/* ACTION OPTIONS */
+
+.actions {
+  width: min(100%, 490px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.action {
+  min-height: 78px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+  color: #dedfe5;
+  border-radius: 19px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.action:hover {
+  background: rgba(255,255,255,.12);
+  transform: translateY(-3px);
+  border-color: rgba(130,180,255,.35);
+}
+
+.action svg {
+  width: 24px;
+  height: 24px;
+  stroke: #b8c4d8;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.action span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* CHAT AREA */
+
+.chat {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px 22px 150px;
+  flex-direction: column;
+  gap: 22px;
+  scroll-behavior: smooth;
+}
+
+.message {
+  max-width: 85%;
+  padding: 15px 18px;
+  line-height: 1.65;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  align-self: flex-end;
+  background: rgba(80,135,220,.22);
+  border: 1px solid rgba(100,160,255,.2);
+  border-radius: 20px 20px 5px 20px;
+}
+
+.assistant {
+  align-self: flex-start;
+  color: #e6e8ee;
+  padding-left: 3px;
+}
+
+/* BOTTOM COMPOSER */
+
+.bottom {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 10;
+}
+
+.composer {
+  min-height: 66px;
+  border-radius: 35px;
+  display: flex;
+  align-items: center;
+  padding: 7px 9px;
+  gap: 10px;
+  background: rgba(39,40,45,.83);
+  border: 1px solid rgba(255,255,255,.13);
+  backdrop-filter: blur(35px) saturate(180%);
+  -webkit-backdrop-filter: blur(35px) saturate(180%);
+  box-shadow:
+    0 10px 35px rgba(0,0,0,.4),
+    inset 0 1px 1px rgba(255,255,255,.12);
+}
+
+.plus {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.plus svg {
+  width: 30px;
+  height: 30px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+}
+
+#prompt {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  resize: none;
+  max-height: 110px;
+}
+
+#prompt::placeholder {
+  color: #898a90;
+}
+
+.send {
+  height: 43px;
+  width: 43px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#55aaff,#2673ff);
+  color: white;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 0 18px rgba(50,130,255,.25);
+  transition: .2s;
+}
+
+.send:hover {
+  transform: scale(1.07);
+}
+
+.send svg {
+  width: 21px;
+  height: 21px;
+  stroke: white;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer {
+  text-align: center;
+  color: #686d79;
+  font-size: 10px;
+  margin-top: 11px;
+}
+
+/* MENU */
+
+.menu {
+  position: absolute;
+  top: 76px;
+  left: 18px;
+  width: 210px;
+  padding: 10px;
+  border-radius: 18px;
+  display: none;
+  z-index: 20;
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 13px;
+  background: transparent;
+  border: none;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: rgba(255,255,255,.1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+  .header {
+    height: 80px;
+    padding: 0 17px;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .upgrade {
+    padding: 12px 16px;
+    font-size: 13px;
+  }
+
+  .welcome {
+    padding-bottom: 90px;
+  }
+
+  .welcome p {
+    font-size: 13px;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-top: 38px;
+  }
+
+  .action {
+    min-height: 72px;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .action span {
+    font-size: 12px;
+  }
+
+  .bottom {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chat {
+    padding: 18px 15px 130px;
+  }
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome, .action, .message {
+  animation: appear .45s ease both;
+}
+</style>
 </head>
+
 <body>
-  <main class="app">
-    <header>
-      <h1>NEXUS AI</h1>
-      <p>Your personal AI assistant</p>
-    </header>
 
-    <section id="chat">
-      <div class="welcome">
-        <h2>Welcome to NEXUS AI</h2>
-        <p>How can I help you today?</p>
+<div class="app">
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18"/>
+      </svg>
+    </button>
+
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+          <path d="M12 2L14.5 9.5 22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>
+        </svg>
       </div>
-    </section>
+      NEXUS AI
+    </div>
 
-    <form id="chat-form">
-      <input id="user-input" type="text"
-        placeholder="Ask NEXUS anything..." required>
-      <button type="submit">Send</button>
-    </form>
+    <div class="spacer"></div>
+
+    <button class="upgrade" onclick="alert('Upgrade plans coming soon')">
+      ✦ Upgrade
+    </button>
+
+    <button class="icon-btn" onclick="newChat()" aria-label="New chat">
+      <svg viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 1-8 8H8l-4 2v-5a8 8 0 1 1 16-4z"/>
+      </svg>
+    </button>
+
+  </header>
+
+  <!-- MENU -->
+
+  <div class="menu glass" id="menu">
+    <button onclick="newChat()">＋ New Chat</button>
+    <button onclick="alert('Chat history coming soon')">◷ History</button>
+    <button onclick="alert('Settings coming soon')">⚙ Settings</button>
+  </div>
+
+  <!-- WELCOME SCREEN -->
+
+  <main class="welcome" id="welcome">
+
+    <h1>What can <span>I help</span> you with?</h1>
+    <p>Your ideas. Your questions. One intelligent assistant.</p>
+
+    <div class="actions">
+
+      <button class="action glass" onclick="quickAction('Teach me something interesting')">
+        <svg viewBox="0 0 24 24">
+          <path d="M2 9l10-6 10 6-10 6z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          <path d="M22 9v7"/>
+        </svg>
+        <span>Learn something</span>
+      </button>
+
+      <button class="action glass" onclick="quickAction('I want to create an image')">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <span>Create an image</span>
+      </button>
+
+      <button class="action glass" onclick="quickAction('Help me write something')">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/>
+        </svg>
+        <span>Write or edit</span>
+      </button>
+
+      <button class="action glass" onclick="quickAction('Help me search the web')">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+        </svg>
+        <span>Search the web</span>
+      </button>
+
+    </div>
   </main>
 
-  <script src="script.js"></script>
+  <!-- CHAT -->
+
+  <section class="chat" id="chat"></section>
+
+  <!-- COMPOSER -->
+
+  <div class="bottom">
+
+    <div class="composer">
+
+      <button class="plus" onclick="quickAction('What can you do?')" aria-label="More">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+      </button>
+
+      <textarea id="prompt" rows="1"
+        placeholder="Ask NEXUS AI"
+        onkeydown="handleKey(event)"
+        oninput="resizeInput(this)"></textarea>
+
+      <button class="send" onclick="sendMessage()" aria-label="Send">
+        <svg viewBox="0 0 24 24">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2l-7 20-4-9-9-4z"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <div class="footer">
+      NEXUS AI can make mistakes. Verify important information.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+const promptBox = document.getElementById("prompt");
+const chat = document.getElementById("chat");
+const welcome = document.getElementById("welcome");
+
+function resizeInput(el) {
+  el.style.height = "auto";
+  el.style.height = Math.min(el.scrollHeight, 110) + "px";
+}
+
+function handleKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function toggleMenu() {
+  const menu = document.getElementById("menu");
+  menu.style.display =
+    menu.style.display === "block" ? "none" : "block";
+}
+
+function newChat() {
+  chat.innerHTML = "";
+  chat.style.display = "none";
+  welcome.style.display = "flex";
+  document.getElementById("menu").style.display = "none";
+  promptBox.value = "";
+  resizeInput(promptBox);
+}
+
+function quickAction(text) {
+  promptBox.value = text;
+  sendMessage();
+}
+
+function addMessage(text, type) {
+  const msg = document.createElement("div");
+  msg.className = "message " + type;
+  msg.textContent = text;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function sendMessage() {
+
+  const text = promptBox.value.trim();
+  if (!text) return;
+
+  welcome.style.display = "none";
+  chat.style.display = "flex";
+
+  addMessage(text, "user");
+
+  promptBox.value = "";
+  resizeInput(promptBox);
+
+  // CONNECT YOUR AI BACKEND HERE
+  // This is only a temporary demonstration response.
+
+  addMessage(
+    "NEXUS AI is ready for its AI backend connection. Connect your API endpoint in the JavaScript section to receive real AI-generated answers.",
+    "assistant"
+  );
+}
+
+</script>
+
 </body>
 </html>
