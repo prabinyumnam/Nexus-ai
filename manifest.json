@@ -1,0 +1,18 @@
+
+{
+  "id": "./",
+  "name": "NEXUS AI - Intelligent Assistant",
+  "short_name": "NEXUS AI",
+  "description": "Your personal intelligent AI assistant.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "categories": [
+    "productivity",
+    "education",
+    "utilities"
+  ]
+}
