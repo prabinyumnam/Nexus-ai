@@ -8,9 +8,8 @@
 */
 
 // 1. BACKEND CONFIGURATION
-
 const API_ENDPOINT =
-  "https://nexus-ai.prabinyumnam19.workers.dev";
+   "https://nexus-ai.prabinyumnam19.workers.dev";
 
 const STORAGE_KEY = "nexus_ai_sessions_v1";
 const MAX_SESSIONS = 30;
