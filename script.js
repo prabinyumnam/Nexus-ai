@@ -8,7 +8,7 @@
 */
 
 // 1. BACKEND CONFIGURATION
-const API_ENDPOINT = "";
+const API_ENDPOINT = "https://nexus-ai.prabinyumnam19.workers.dev";
 
 // Example after deploying your backend:
 // const API_ENDPOINT = "https://your-worker.your-subdomain.workers.dev/api/chat";
@@ -233,68 +233,51 @@ function renderHistory() {
   }
 }
 
-// 5. AI CONNECTION
-
-function updateConnectionStatus() {
-  if (API_ENDPOINT) {
-    connectionText.textContent =
-      "BACKEND ENDPOINT CONFIGURED";
-    connectionText.style.color = "#55d8ff";
-  } else {
-    connectionText.textContent =
-      "AI BACKEND NOT CONNECTED";
-    connectionText.style.color = "#e7a53c";
-  }
-}
-
+// 5. AI 
 async function askAI() {
   const session = getActiveSession();
-  if (!session) throw new Error("No active conversation.");
-
-  if (!API_ENDPOINT) {
-    throw new Error(
-      "NEXUS AI is not connected to an AI engine yet. " +
-      "The interface is working. Configure the secure " +
-      "backend endpoint to enable real AI responses."
-    );
+  if (!session) {
+    throw new Error("No active conversation.");
   }
 
-  const messages = session.messages
-    .slice(-20)
-    .map(m => ({
-      role: m.role,
-      content: m.content
-    }));
+  const latestMessage = [...session.messages]
+    .reverse()
+    .find(m => m.role === "user");
+
+  if (!latestMessage) {
+    throw new Error("No user message found.");
+  }
 
   const response = await fetch(API_ENDPOINT, {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
     },
-    body: JSON.stringify({ messages })
+    body: JSON.stringify({
+      message: latestMessage.content
+    })
   });
+
+  const data = await response.json();
 
   if (!response.ok) {
     throw new Error(
-      "AI service error (" + response.status + ")."
+      data.error || "AI service error (" + response.status + ")."
     );
   }
-
-  const data = await response.json();
 
   if (
     !data ||
     typeof data.reply !== "string" ||
     !data.reply.trim()
   ) {
-    throw new Error(
-      "The AI backend returned an invalid response."
-    );
+    throw new Error("Invalid AI response.");
   }
 
   return data.reply.trim();
 }
 
+  return data.reply.trim();
 // 6. SEND MESSAGE
 
 async function sendMessage(text) {
